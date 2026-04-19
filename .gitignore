@@ -1,0 +1,48 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+
+# ===== PyTorch / Models / Data =====
+# 数据集太大不能传 GitHub（~1.5 GB）
+data/CAVE_raw/
+data/CAVE_processed/
+data/*.zip
+
+# 训练输出（除最佳权重外，全部排除）
+runs/**/epoch_*.pth
+runs/**/last.pth
+runs/**/*.log
+runs/**/events.out.tfevents.*
+
+# Note: runs/msai_net/best.pth 保留(6.9MB)用于演示
+# 但消融/对比实验若有大量 ckpt，需手动加 .gitignore
+
+# 实验结果 CSV 保留
+# results/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== 临时文件 =====
+*.tmp
+*.bak
+*.orig

@@ -1,0 +1,31 @@
+experiment:
+  name: msai_no_multiscale
+  out_dir: runs/ablation_no_multiscale
+  seed: 42
+
+data:
+  name: cave
+  root: data/CAVE_processed
+  patch_size: 64
+  scale_ms: 2
+  scale_hs: 4
+  ms_bands: 4
+  hs_bands: 31
+  num_workers: 4
+  batch_size: 8
+
+model:
+  name: MSAINet
+  base_channels: 64
+  fusion_channels: 128
+  num_resblocks: 2
+  num_heads: 8
+  use_transformer: true
+  use_multiscale: false         # ← 消融：关掉多尺度
+  use_cbam: true
+  use_freqdecomp: true
+
+loss: {l1_weight: 1.0, sam_weight: 0.1, ssim_weight: 0.2}
+optim: {optimizer: adam, lr: 1.0e-4, weight_decay: 0.0, scheduler: cosine, min_lr: 1.0e-6}
+train: {epochs: 500, grad_clip: 1.0, val_every: 5, save_every: 50, log_every: 10, amp: true}
+device: cuda

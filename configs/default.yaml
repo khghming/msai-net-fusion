@@ -1,0 +1,50 @@
+# MSAI-Net default training config
+
+experiment:
+  name: msai_net
+  out_dir: runs/msai_net
+  seed: 42
+
+data:
+  name: cave
+  root: data/CAVE_processed       # 预处理后的目录（含 train/val/test 子目录）
+  patch_size: 64                  # HS 块大小；PAN/MS/HS 按比例对应
+  scale_ms: 2                     # PAN:MS 空间分辨率比
+  scale_hs: 4                     # PAN:HS 空间分辨率比
+  ms_bands: 4                     # 模拟 MS 波段数
+  hs_bands: 31                    # CAVE 通常 31 波段
+  num_workers: 4
+  batch_size: 8
+
+model:
+  name: MSAINet
+  base_channels: 64
+  fusion_channels: 128
+  num_resblocks: 2
+  num_heads: 8
+  use_transformer: true
+  use_multiscale: true
+  use_cbam: true
+  use_freqdecomp: true
+
+loss:
+  l1_weight: 1.0
+  sam_weight: 0.1
+  ssim_weight: 0.2
+
+optim:
+  optimizer: adam
+  lr: 1.0e-4
+  weight_decay: 0.0
+  scheduler: cosine
+  min_lr: 1.0e-6
+
+train:
+  epochs: 500
+  grad_clip: 1.0
+  val_every: 5
+  save_every: 50
+  log_every: 10
+  amp: false                      # 混合精度（首次训练建议关，稳定后可开启）
+
+device: cuda                      # 'cpu' 或 'cuda'
